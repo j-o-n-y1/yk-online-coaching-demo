@@ -1,7 +1,0 @@
-bin/
-obj/
-publish/
-App_Data/
-.vs/
-*.user
-*.suo
