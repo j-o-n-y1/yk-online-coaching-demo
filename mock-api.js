@@ -25,7 +25,7 @@
         promoActive: '1',
         promoTag: 'عرض خاص',
         promoBtn: 'احجز العرض',
-        promoText: 'خصم 25% على باقة 3 شهور لفترة محدودة — معاينة تفاعلية للمنصة!',
+        promoText: 'خصم 25% على باقة 3 شهور لفترة محدودة!',
         waUrl: 'https://wa.me/201010684278',
         igUrl: 'https://www.instagram.com/youssef_kamar5081',
         fbUrl: 'https://www.facebook.com/share/1AYDL2XACE/'
@@ -35,7 +35,7 @@
           id: 1,
           name: 'Coach Youssef Kamar',
           phone: '01000000001',
-          password: 'coach1234',
+          password: 'YK@Coach2027!94',
           role: 'coach',
           goal: '',
           health: '',
@@ -356,7 +356,7 @@
         createdAt: new Date().toISOString()
       };
       db.users.push(user);
-      addNotif(db, user.id, 'أهلاً بك في YK Online Coaching 🎉', 'تم إنشاء حسابك التجريبي بنجاح. اختار باقتك للبدء.', '#me');
+      addNotif(db, user.id, 'أهلاً بك في YK Online Coaching 🎉', 'تم إنشاء حسابك بنجاح. اختار باقتك للبدء.', '#me');
       saveDb(db);
       return jsonRes({ token: makeToken(user) });
     }
@@ -851,64 +851,4 @@
     return origFetch(input, init);
   };
 
-  // Inject unobtrusive Demo Quick-Access controls on the Login screen
-  function attachDemoUi() {
-    const authShell = document.querySelector('.auth-shell');
-    if (!authShell || authShell.querySelector('.demo-panel')) return;
-    const isAr = document.documentElement.lang !== 'en';
-    const box = document.createElement('div');
-    box.className = 'demo-panel';
-    box.innerHTML = `
-      <div class="demo-head">
-        <span class="demo-pill">${isAr ? 'معاينة تفاعلية • Demo' : 'Interactive Demo'}</span>
-        <button type="button" class="demo-reset-btn" id="demo-reset-btn">${isAr ? '↺ إعادة ضبط البيانات' : '↺ Reset Demo Data'}</button>
-      </div>
-      <p class="demo-note">
-        ${isAr
-          ? 'دي نسخة عرض ثابتة على GitHub Pages بدون سيرفر — البيانات بتتحفظ محلياً في متصفحك لتجربة كل الميزات.'
-          : 'This is a static GitHub Pages preview with no backend — changes are stored locally in your browser.'}
-      </p>
-      <div class="demo-btns">
-        <button type="button" class="small" id="demo-login-coach">${isAr ? '🎛️ دخول تجريبي كأدمن' : '🎛️ Try Admin Panel'}</button>
-        <button type="button" class="small ghost" id="demo-login-client">${isAr ? '👤 دخول تجريبي كعميل' : '👤 Try Client Portal'}</button>
-      </div>
-    `;
-    authShell.appendChild(box);
-
-    const fillAndSubmit = (phone, pass) => {
-      const form = authShell.querySelector('#auth-form');
-      if (!form) return;
-      const loginTab = authShell.querySelector('[data-amode="login"]');
-      if (loginTab && !loginTab.classList.contains('on')) {
-        loginTab.click();
-        setTimeout(() => fillAndSubmit(phone, pass), 20);
-        return;
-      }
-      const phoneEl = form.querySelector('input[name="phone"]');
-      const passEl = form.querySelector('input[name="password"]');
-      if (phoneEl && passEl) {
-        phoneEl.value = phone;
-        passEl.value = pass;
-        form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
-      }
-    };
-
-    box.querySelector('#demo-login-coach').onclick = () => fillAndSubmit('01000000001', 'coach1234');
-    box.querySelector('#demo-login-client').onclick = () => fillAndSubmit('01000000002', 'client1234');
-    box.querySelector('#demo-reset-btn').onclick = () => {
-      resetDb();
-      location.reload();
-    };
-  }
-
-  // Subtle top demo ribbon note only? No, keep header crisp and clean per rules!
-  // Watch #app mutations so Demo buttons appear smoothly whenever #login renders.
-  const initObserver = () => {
-    const appEl = document.getElementById('app');
-    if (!appEl) return;
-    attachDemoUi();
-    new MutationObserver(attachDemoUi).observe(appEl, { childList: true });
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initObserver);
-  else initObserver();
 })();
