@@ -3,7 +3,7 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-f5b82e?style=for-the-badge)](https://j-o-n-y1.github.io/yk-online-coaching-demo/)
 [![Built by](https://img.shields.io/badge/Engineered%20by-Youssef%20Almohamady-09090b?style=for-the-badge&logo=github)](https://github.com/j-o-n-y1)
 
-![COACH YOUSSEF KAMAR — YK ONLINE COACHING](img/og-preview.jpg)
+![COACH YOUSSEF KAMAR — YK ONLINE COACHING](og-preview.webp)
 
 نسخة معاينة تفاعلية ثابتة (**Static Demo**) لمنصة التدريب الأونلاين **COACH YOUSSEF KAMAR — YK ONLINE COACHING**، مستضافة على **GitHub Pages** بنفس أسلوب [Almohamady Hub](https://j-o-n-y1.github.io/Youssef-Learning-Hub/).
 
